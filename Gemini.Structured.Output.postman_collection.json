@@ -1,0 +1,189 @@
+{
+    "info": {
+        "_postman_id": "d8c7b6a5-4e3f-2a1b-9c8d-7e6f5a4b3c2d",
+        "name": "Gemini Structured Output API - Gelişmiş Örnekler",
+        "description": "Google Gemini AI modellerini kullanarak yapılandırılmış içerik üretimi için gelişmiş API koleksiyonu.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Ürün Karşılaştırma Raporu",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prompt\": \"Aşağıdaki iki dizüstü bilgisayarı karşılaştır: MacBook Pro M3, 16GB RAM, 1TB SSD, 18 saat pil ömrü, 2.1kg. Dell XPS 15, 32GB RAM, 1TB SSD, 12 saat pil ömrü, 1.9kg. Avantajları, dezavantajları ve önerilen kullanım alanlarını tablo ile özetle.\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"comparison_table\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"feature\": { \"type\": \"string\" },\n            \"macbook_pro\": { \"type\": \"string\" },\n            \"dell_xps\": { \"type\": \"string\" }\n          },\n          \"required\": [\"feature\", \"macbook_pro\", \"dell_xps\"]\n        }\n      },\n      \"advantages\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"macbook_pro\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } },\n          \"dell_xps\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n        },\n        \"required\": [\"macbook_pro\", \"dell_xps\"]\n      },\n      \"recommendations\": { \"type\": \"string\" }\n    },\n    \"required\": [\"comparison_table\", \"advantages\", \"recommendations\"]\n  },\n  \"model\": \"gemini-2.5-flash\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/content/generate",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "content",
+                        "generate"
+                    ]
+                },
+                "description": "İki popüler dizüstü bilgisayar modelini teknik özelliklerine, avantajlarına ve kullanım senaryolarına göre karşılaştırır."
+            },
+            "response": []
+        },
+        {
+            "name": "2. Kapsamlı CV Oluşturucu",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prompt\": \"Bir yazılım geliştirici için modern, detaylı ve İngilizce bir özgeçmiş oluştur. Adı: Ayşe Yılmaz, 5 yıl deneyim, uzmanlık: .NET, C#, Azure, React. Son iş: ABC Teknoloji, Kıdemli Yazılım Geliştirici (2022-2025). Eğitim: Bilgisayar Mühendisliği, ODTÜ. Sertifikalar: Azure Developer Associate. Hobiler: Satranç, bisiklet.\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"full_name\": { \"type\": \"string\" },\n      \"summary\": { \"type\": \"string\" },\n      \"experience\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"company\": { \"type\": \"string\" },\n            \"role\": { \"type\": \"string\" },\n            \"years\": { \"type\": \"string\" },\n            \"description\": { \"type\": \"string\" }\n          },\n          \"required\": [\"company\", \"role\", \"years\", \"description\"]\n        }\n      },\n      \"education\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"school\": { \"type\": \"string\" },\n            \"degree\": { \"type\": \"string\" },\n            \"years\": { \"type\": \"string\" }\n          },\n          \"required\": [\"school\", \"degree\", \"years\"]\n        }\n      },\n      \"certificates\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } },\n      \"skills\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } },\n      \"hobbies\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n    },\n    \"required\": [\"full_name\", \"summary\", \"experience\", \"education\", \"certificates\", \"skills\", \"hobbies\"]\n  },\n  \"model\": \"gemini-2.5-flash\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/content/generate",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "content",
+                        "generate"
+                    ]
+                },
+                "description": "Belirtilen bilgilere dayanarak profesyonel bir yazılım geliştirici özgeçmişi oluşturur."
+            },
+            "response": []
+        },
+        {
+            "name": "3. Finansal Yatırım Portföyü Analizi",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prompt\": \"Aşağıdaki yatırım portföyünü analiz et ve risk, getiri, çeşitlendirme önerileriyle birlikte özetle: 60% hisse, 25% tahvil, 10% altın, 5% kripto. Yatırımcı profili: 40 yaşında, orta risk toleransı.\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"total_value\": { \"type\": \"number\" },\n      \"risk_score\": { \"type\": \"integer\", \"minimum\": 1, \"maximum\": 10 },\n      \"expected_return\": { \"type\": \"number\" },\n      \"asset_breakdown\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"asset_type\": { \"type\": \"string\" },\n            \"percentage\": { \"type\": \"number\" },\n            \"recommendation\": { \"type\": \"string\" }\n          },\n          \"required\": [\"asset_type\", \"percentage\", \"recommendation\"]\n        }\n      },\n      \"summary\": { \"type\": \"string\" }\n    },\n    \"required\": [\"total_value\", \"risk_score\", \"expected_return\", \"asset_breakdown\", \"summary\"]\n  },\n  \"model\": \"gemini-1.5-pro\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/content/generate",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "content",
+                        "generate"
+                    ]
+                },
+                "description": "Bir yatırım portföyünü analiz eder ve yatırımcı profiline göre öneriler sunar."
+            },
+            "response": []
+        },
+        {
+            "name": "4. Etkinlik Planlama Checklist",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prompt\": \"Bir yazılım konferansı için 2 günlük etkinlik planı ve detaylı görev checklist'i oluştur. Katılımcı sayısı: 300, konuşmacı: 10, ana başlıklar: bulut, yapay zeka, yazılım mimarisi.\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"event_name\": { \"type\": \"string\" },\n      \"days\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"date\": { \"type\": \"string\", \"format\": \"date\" },\n            \"sessions\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\n                  \"title\": { \"type\": \"string\" },\n                  \"speaker\": { \"type\": \"string\" },\n                  \"start_time\": { \"type\": \"string\" },\n                  \"end_time\": { \"type\": \"string\" }\n                },\n                \"required\": [\"title\", \"speaker\", \"start_time\", \"end_time\"]\n              }\n            },\n            \"tasks\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n          },\n          \"required\": [\"date\", \"sessions\", \"tasks\"]\n        }\n      },\n      \"checklist\": { \"type\": \"array\", \"items\": { \"type\": \"string\" } }\n    },\n    \"required\": [\"event_name\", \"days\", \"checklist\"]\n  },\n  \"model\": \"gemini-2.5-flash\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/content/generate",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "content",
+                        "generate"
+                    ]
+                },
+                "description": "Büyük bir teknoloji konferansı için detaylı bir etkinlik planı ve görev listesi oluşturur."
+            },
+            "response": []
+        },
+        {
+            "name": "5. Sağlıklı Yemek Menüsü Oluşturucu",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"prompt\": \"Bir hafta boyunca her gün için sağlıklı, düşük kalorili ve pratik bir akşam yemeği menüsü oluştur. Her yemeğin kalori ve protein değerini de ekle.\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"week_menu\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"day\": { \"type\": \"string\" },\n            \"meal\": { \"type\": \"string\" },\n            \"calories\": { \"type\": \"integer\" },\n            \"protein_grams\": { \"type\": \"integer\" }\n          },\n          \"required\": [\"day\", \"meal\", \"calories\", \"protein_grams\"]\n        }\n      },\n      \"total_weekly_calories\": { \"type\": \"integer\" },\n      \"total_weekly_protein\": { \"type\": \"integer\" }\n    },\n    \"required\": [\"week_menu\", \"total_weekly_calories\", \"total_weekly_protein\"]\n  },\n  \"model\": \"gemini-2.5-flash\"\n}",
+                    "options": {
+                        "raw": {
+                            "language": "json"
+                        }
+                    }
+                },
+                "url": {
+                    "raw": "{{baseUrl}}/api/content/generate",
+                    "host": [
+                        "{{baseUrl}}"
+                    ],
+                    "path": [
+                        "api",
+                        "content",
+                        "generate"
+                    ]
+                },
+                "description": "Haftalık, sağlıklı ve besin değerleri hesaplanmış bir akşam yemeği menüsü planı oluşturur."
+            },
+            "response": []
+        }
+    ],
+    "event": [
+        {
+            "listen": "prerequest",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    ""
+                ]
+            }
+        },
+        {
+            "listen": "test",
+            "script": {
+                "type": "text/javascript",
+                "exec": [
+                    "pm.test(\"Status code is 200\", function () {",
+                    "    pm.response.to.have.status(200);",
+                    "});",
+                    "",
+                    "pm.test(\"Response body is a valid JSON\", function () {",
+                    "    pm.response.to.be.withBody;",
+                    "    pm.response.to.be.json;",
+                    "});"
+                ]
+            }
+        }
+    ],
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://localhost:7000",
+            "type": "string"
+        }
+    ]
+}

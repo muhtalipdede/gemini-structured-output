@@ -1,0 +1,185 @@
+@baseUrl = https://localhost:7000
+@contentType = application/json
+
+### 1. Ürün Karşılaştırma Raporu
+POST {{baseUrl}}/api/content/generate
+Content-Type: {{contentType}}
+
+{
+  "prompt": "Aşağıdaki iki dizüstü bilgisayarı karşılaştır: MacBook Pro M3, 16GB RAM, 1TB SSD, 18 saat pil ömrü, 2.1kg. Dell XPS 15, 32GB RAM, 1TB SSD, 12 saat pil ömrü, 1.9kg. Avantajları, dezavantajları ve önerilen kullanım alanlarını tablo ile özetle.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "comparison_table": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "feature": { "type": "string" },
+            "macbook_pro": { "type": "string" },
+            "dell_xps": { "type": "string" }
+          },
+          "required": ["feature", "macbook_pro", "dell_xps"]
+        }
+      },
+      "advantages": {
+        "type": "object",
+        "properties": {
+          "macbook_pro": { "type": "array", "items": { "type": "string" } },
+          "dell_xps": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["macbook_pro", "dell_xps"]
+      },
+      "recommendations": { "type": "string" }
+    },
+    "required": ["comparison_table", "advantages", "recommendations"]
+  },
+  "model": "gemini-2.5-flash"
+}
+
+### 2. Kapsamlı CV Oluşturucu
+POST {{baseUrl}}/api/content/generate
+Content-Type: {{contentType}}
+
+{
+  "prompt": "Bir yazılım geliştirici için modern, detaylı ve İngilizce bir özgeçmiş oluştur. Adı: Ayşe Yılmaz, 5 yıl deneyim, uzmanlık: .NET, C#, Azure, React. Son iş: ABC Teknoloji, Kıdemli Yazılım Geliştirici (2022-2025). Eğitim: Bilgisayar Mühendisliği, ODTÜ. Sertifikalar: Azure Developer Associate. Hobiler: Satranç, bisiklet.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "full_name": { "type": "string" },
+      "summary": { "type": "string" },
+      "experience": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "company": { "type": "string" },
+            "role": { "type": "string" },
+            "years": { "type": "string" },
+            "description": { "type": "string" }
+          },
+          "required": ["company", "role", "years", "description"]
+        }
+      },
+      "education": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "school": { "type": "string" },
+            "degree": { "type": "string" },
+            "years": { "type": "string" }
+          },
+          "required": ["school", "degree", "years"]
+        }
+      },
+      "certificates": { "type": "array", "items": { "type": "string" } },
+      "skills": { "type": "array", "items": { "type": "string" } },
+      "hobbies": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["full_name", "summary", "experience", "education", "certificates", "skills", "hobbies"]
+  },
+  "model": "gemini-2.5-flash"
+}
+
+### 3. Finansal Yatırım Portföyü Analizi
+POST {{baseUrl}}/api/content/generate
+Content-Type: {{contentType}}
+
+{
+  "prompt": "Aşağıdaki yatırım portföyünü analiz et ve risk, getiri, çeşitlendirme önerileriyle birlikte özetle: 60% hisse, 25% tahvil, 10% altın, 5% kripto. Yatırımcı profili: 40 yaşında, orta risk toleransı.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "total_value": { "type": "number" },
+      "risk_score": { "type": "integer", "minimum": 1, "maximum": 10 },
+      "expected_return": { "type": "number" },
+      "asset_breakdown": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "asset_type": { "type": "string" },
+            "percentage": { "type": "number" },
+            "recommendation": { "type": "string" }
+          },
+          "required": ["asset_type", "percentage", "recommendation"]
+        }
+      },
+      "summary": { "type": "string" }
+    },
+    "required": ["total_value", "risk_score", "expected_return", "asset_breakdown", "summary"]
+  },
+  "model": "gemini-1.5-pro"
+}
+
+### 4. Etkinlik Planlama Checklist
+POST {{baseUrl}}/api/content/generate
+Content-Type: {{contentType}}
+
+{
+  "prompt": "Bir yazılım konferansı için 2 günlük etkinlik planı ve detaylı görev checklist'i oluştur. Katılımcı sayısı: 300, konuşmacı: 10, ana başlıklar: bulut, yapay zeka, yazılım mimarisi.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "event_name": { "type": "string" },
+      "days": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "date": { "type": "string", "format": "date" },
+            "sessions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": { "type": "string" },
+                  "speaker": { "type": "string" },
+                  "start_time": { "type": "string" },
+                  "end_time": { "type": "string" }
+                },
+                "required": ["title", "speaker", "start_time", "end_time"]
+              }
+            },
+            "tasks": { "type": "array", "items": { "type": "string" } }
+          },
+          "required": ["date", "sessions", "tasks"]
+        }
+      },
+      "checklist": { "type": "array", "items": { "type": "string" } }
+    },
+    "required": ["event_name", "days", "checklist"]
+  },
+  "model": "gemini-2.5-flash"
+}
+
+### 5. Sağlıklı Yemek Menüsü Oluşturucu
+POST {{baseUrl}}/api/content/generate
+Content-Type: {{contentType}}
+
+{
+  "prompt": "Bir hafta boyunca her gün için sağlıklı, düşük kalorili ve pratik bir akşam yemeği menüsü oluştur. Her yemeğin kalori ve protein değerini de ekle.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "week_menu": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "day": { "type": "string" },
+            "meal": { "type": "string" },
+            "calories": { "type": "integer" },
+            "protein_grams": { "type": "integer" }
+          },
+          "required": ["day", "meal", "calories", "protein_grams"]
+        }
+      },
+      "total_weekly_calories": { "type": "integer" },
+      "total_weekly_protein": { "type": "integer" }
+    },
+    "required": ["week_menu", "total_weekly_calories", "total_weekly_protein"]
+  },
+  "model": "gemini-2.5-flash"
+}

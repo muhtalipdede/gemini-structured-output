@@ -1,0 +1,39 @@
+{
+    "dotnet.defaultSolution": "Gemini.Structured.Output.sln",
+    "omnisharp.enableEditorConfigSupport": true,
+    "omnisharp.enableRoslynAnalyzers": true,
+    "files.exclude": {
+        "**/bin": true,
+        "**/obj": true,
+        "**/.vs": true
+    },
+    "files.watcherExclude": {
+        "**/bin/**": true,
+        "**/obj/**": true,
+        "**/.git/objects/**": true,
+        "**/.git/subtree-cache/**": true,
+        "**/node_modules/*/**": true
+    },
+    "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+    "csharp.semanticHighlighting.enabled": true,
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+        "source.fixAll": "explicit",
+        "source.organizeImports": "explicit"
+    },
+    "files.associations": {
+        "*.http": "http"
+    },
+    "rest-client.environmentVariables": {
+        "$shared": {
+            "baseUrl": "https://localhost:7000",
+            "contentType": "application/json"
+        },
+        "development": {
+            "baseUrl": "https://localhost:7000"
+        },
+        "production": {
+            "baseUrl": "https://your-production-url.com"
+        }
+    }
+}
